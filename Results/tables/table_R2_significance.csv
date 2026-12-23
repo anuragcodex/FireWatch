@@ -1,0 +1,13 @@
+comparison,ΔROC-AUC [95% CI],ΔAP [95% CI],Δearly ROC-AUC [95% CI],Δrecordings detected @1/h [95% CI]
+"FireWatch head (OURS, full)  vs  pixel_prev (frame differencing)","+0.311 [+0.285, +0.336] better","+0.287 [+0.267, +0.306] better","+0.223 [+0.192, +0.252] better","+0.599 [+0.516, +0.676] better"
+"FireWatch head (OURS, full)  vs  pixel_memory (background subtraction)","+0.311 [+0.281, +0.338] better","+0.276 [+0.252, +0.297] better","+0.222 [+0.192, +0.252] better","+0.538 [+0.451, +0.620] better"
+"FireWatch head (OURS, full)  vs  dino_prev (feature differencing)","+0.322 [+0.294, +0.348] better","+0.284 [+0.261, +0.305] better","+0.214 [+0.186, +0.242] better","+0.638 [+0.571, +0.702] better"
+"FireWatch head (OURS, full)  vs  dino_memory (FireWatch v1)","+0.238 [+0.209, +0.265] better","+0.214 [+0.187, +0.240] better","+0.136 [+0.110, +0.163] better","+0.423 [+0.347, +0.497] better"
+"FireWatch head (OURS, full)  vs  dino_memory + persistence (FireWatch v1)","+0.219 [+0.192, +0.246] better","+0.205 [+0.177, +0.232] better","+0.129 [+0.103, +0.154] better","+0.405 [+0.326, +0.485] better"
+"FireWatch head (OURS, full)  vs  normalized memory (OURS, training-free)","+0.237 [+0.209, +0.264] better","+0.212 [+0.185, +0.238] better","+0.129 [+0.102, +0.157] better","+0.400 [+0.318, +0.479] better"
+"FireWatch head (OURS, full)  vs  normalized memory + anchored persistence (OURS, training-free)","+0.215 [+0.187, +0.242] better","+0.198 [+0.170, +0.225] better","+0.113 [+0.086, +0.140] better","+0.396 [+0.313, +0.482] better"
+"FireWatch head (OURS, full)  vs  single-frame head (no memory)","+0.085 [+0.065, +0.106] better","+0.060 [+0.046, +0.075] better","+0.092 [+0.070, +0.114] better","+0.117 [+0.071, +0.166] better"
+"FireWatch head (OURS, full)  vs  motion head (previous frames, SmokeyNet-style)","+0.031 [+0.019, +0.044] better","+0.022 [+0.013, +0.032] better","+0.026 [+0.012, +0.042] better","+0.046 [+0.019, +0.077] better"
+"FireWatch head (OURS, full)  vs  OURS without normality","-0.002 [-0.010, +0.005] n.s.","+0.001 [-0.004, +0.005] n.s.","-0.020 [-0.030, -0.010] worse","+0.003 [-0.016, +0.020] n.s."
+"FireWatch head (OURS, full)  vs  OURS without persistence","-0.005 [-0.013, +0.002] n.s.","-0.003 [-0.008, +0.001] n.s.","-0.010 [-0.021, +0.000] n.s.","+0.000 [-0.018, +0.017] n.s."
+"FireWatch head (OURS, full)  vs  OURS without memory (motion + normality only)","-0.004 [-0.013, +0.004] n.s.","-0.001 [-0.007, +0.005] n.s.","-0.005 [-0.017, +0.007] n.s.","+0.005 [-0.017, +0.026] n.s."

@@ -1,0 +1,5 @@
+method,fold 0,fold 1,fold 2,fold 3,fold 4
+background subtraction,0.75,0.25,0.25,1.0,0.75
+FireWatch training-free,0.0,0.0,0.25,1.0,0.25
+motion head (SmokeyNet-style),1.0,0.0,0.0,0.25,0.25
+FireWatch head,0.75,0.0,0.0,0.0,0.25

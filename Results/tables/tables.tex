@@ -1,0 +1,73 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & ROC-AUC & AP & early ROC-AUC (first 10 min) & recordings detected @1/h & fires detected @1/h & median min to detect & test false alarms / cam-hour \\
+\midrule
+pixel\_prev (frame differencing) & 0.532 & 0.622 & 0.512 & 0.329 & 0.410 & 1.475 & 1.157 \\
+pixel\_memory (background subtraction) & 0.532 & 0.633 & 0.513 & 0.390 & 0.468 & 2.000 & 1.122 \\
+dino\_prev (feature differencing) & 0.522 & 0.625 & 0.521 & 0.291 & 0.404 & 17.000 & 1.113 \\
+dino\_memory (FireWatch v1) & 0.605 & 0.693 & 0.599 & 0.503 & 0.660 & 8.000 & 0.956 \\
+dino\_memory + persistence (FireWatch v1) & 0.623 & 0.702 & 0.606 & 0.521 & 0.647 & 5.000 & 1.113 \\
+normalized memory (OURS, training-free) & 0.606 & 0.696 & 0.606 & 0.527 & 0.686 & 8.008 & 0.973 \\
+normalized memory + anchored persistence (OURS, training-free) & 0.628 & 0.710 & 0.622 & 0.531 & 0.654 & 5.067 & 1.131 \\
+single-frame head (no memory) & 0.739$\pm$0.006 & 0.835$\pm$0.006 & 0.631$\pm$0.005 & 0.811$\pm$0.014 & 0.855$\pm$0.020 & 7.681 & 1.219 \\
+motion head (previous frames, SmokeyNet-style) & 0.794$\pm$0.004 & 0.875$\pm$0.002 & 0.694$\pm$0.004 & 0.882$\pm$0.014 & 0.902$\pm$0.004 & 6.328 & 1.040 \\
+FireWatch head (OURS, full) & 0.830$\pm$0.006 & 0.899$\pm$0.006 & 0.727$\pm$0.005 & \textbf{0.928$\pm$0.003} & 0.925$\pm$0.010 & 5.000 & 1.131 \\
+OURS without normality & 0.831$\pm$0.004 & 0.899$\pm$0.003 & \textbf{0.743$\pm$0.002} & 0.925$\pm$0.007 & 0.949$\pm$0.011 & 4.667 & 0.979 \\
+OURS without persistence & \textbf{0.833$\pm$0.003} & \textbf{0.902$\pm$0.003} & 0.734$\pm$0.008 & \textbf{0.928$\pm$0.009} & 0.942$\pm$0.017 & 5.000 & 1.014 \\
+OURS without memory (motion + normality only) & 0.829$\pm$0.008 & 0.898$\pm$0.007 & 0.728$\pm$0.003 & 0.922$\pm$0.016 & 0.942$\pm$0.011 & 4.828 & 1.245 \\
+\bottomrule
+\end{tabular}}
+\caption{Main benchmark on FIgLib, 5-fold cross-validation by fire (mean $\pm$ std over seeds). Thresholds target at most one false alarm per camera-hour on the validation fold; the last column is the rate observed on test.}
+\label{tab:main}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & ROC-AUC & AP & early ROC-AUC (first 10 min) & recordings detected @1/h & fires detected @1/h & median min to detect & test false alarms / cam-hour \\
+\midrule
+pixel\_memory (background subtraction) & 0.532 & 0.633 & 0.513 & 0.394 & 0.487 & 1.000 & 1.131 \\
+dino\_memory + persistence (FireWatch v1) & 0.623 & 0.702 & 0.606 & 0.521 & 0.647 & 6.000 & 1.078 \\
+normalized memory + anchored persistence (OURS, training-free) & 0.628 & 0.710 & 0.622 & 0.538 & 0.667 & 6.000 & 1.131 \\
+single-frame head (no memory) & 0.739$\pm$0.003 & 0.836$\pm$0.005 & 0.628$\pm$0.005 & 0.792$\pm$0.031 & 0.833$\pm$0.034 & 7.667 & 1.058 \\
+motion head (previous frames, SmokeyNet-style) & 0.795$\pm$0.003 & 0.872$\pm$0.006 & 0.691$\pm$0.004 & 0.852$\pm$0.029 & 0.885$\pm$0.006 & 5.667 & 1.207 \\
+FireWatch head (OURS, full) & \textbf{0.837$\pm$0.006} & \textbf{0.903$\pm$0.003} & 0.737$\pm$0.003 & \textbf{0.937$\pm$0.004} & 0.951$\pm$0.013 & 5.000 & 1.213 \\
+\bottomrule
+\end{tabular}}
+\caption{Generalisation to unseen camera sites (5-fold cross-validation by site).}
+\label{tab:sites}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method & recordings @1/day & recordings @2/day & recordings @5/day & recordings @10/day & recordings @20/day \\
+\midrule
+pixel\_prev (frame differencing) & 0.024 & 0.048 & 0.096 & 0.154 & 0.257 \\
+pixel\_memory (background subtraction) & 0.034 & 0.065 & 0.106 & 0.178 & 0.349 \\
+dino\_prev (feature differencing) & 0.041 & 0.075 & 0.116 & 0.185 & 0.250 \\
+dino\_memory (FireWatch v1) & 0.055 & 0.113 & 0.233 & 0.339 & 0.466 \\
+dino\_memory + persistence (FireWatch v1) & 0.072 & 0.116 & 0.240 & 0.356 & 0.503 \\
+normalized memory (OURS, training-free) & 0.062 & 0.106 & 0.247 & 0.356 & 0.476 \\
+normalized memory + anchored persistence (OURS, training-free) & 0.082 & 0.130 & 0.274 & 0.377 & 0.476 \\
+single-frame head (no memory) & 0.398 & 0.484 & 0.589 & 0.704 & 0.791 \\
+motion head (previous frames, SmokeyNet-style) & 0.436 & 0.559 & 0.684 & 0.750 & 0.868 \\
+FireWatch head (OURS, full) & 0.595 & 0.728 & 0.814 & \textbf{0.876} & \textbf{0.920} \\
+OURS without normality & \textbf{0.634} & \textbf{0.748} & \textbf{0.818} & 0.870 & 0.916 \\
+OURS without persistence & 0.602 & 0.700 & 0.806 & 0.868 & 0.918 \\
+OURS without memory (motion + normality only) & 0.600 & 0.693 & 0.789 & 0.865 & 0.904 \\
+\bottomrule
+\end{tabular}}
+\caption{Share of fires detected under alert budgets (false alarms per camera per day).}
+\label{tab:budget}
+\end{table*}

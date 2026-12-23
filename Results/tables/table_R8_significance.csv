@@ -1,0 +1,9 @@
+method,budget,Δ recordings detected (self-cal − global) [95% CI]
+background subtraction,2 per camera per day,"+0.013 [-0.019, +0.045] n.s."
+background subtraction,1 per camera-hour,"+0.069 [+0.028, +0.116] better"
+FireWatch training-free,2 per camera per day,"+0.035 [+0.016, +0.055] better"
+FireWatch training-free,1 per camera-hour,"+0.061 [+0.024, +0.102] better"
+motion head (SmokeyNet-style),2 per camera per day,"+0.020 [-0.029, +0.068] n.s."
+motion head (SmokeyNet-style),1 per camera-hour,"+0.007 [-0.020, +0.037] n.s."
+FireWatch head,2 per camera per day,"+0.006 [-0.025, +0.041] n.s."
+FireWatch head,1 per camera-hour,"-0.020 [-0.043, +0.000] n.s."
